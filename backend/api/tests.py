@@ -111,6 +111,42 @@ def test_usr_05(client, registered_user):
     assert note.content == "Updated Content"
 
 @pytest.mark.django_db
+def test_usr_08(client, registered_user):
+    """
+    Tests if user can update their public note.
+    """
+    client.force_authenticate(registered_user)
+
+    # create class, module, and note for the user
+    class_folder = Class.objects.create(name="Test Class", owner=registered_user)
+    module = Module.objects.create(name="Test Module", class_folder=class_folder)
+    note = Note.objects.create(
+        title="Original Title",
+        content="Original Content",
+        author=registered_user,
+        module=module,
+        is_public=True
+    )
+
+    # Update the note's title and content
+    update_data = {
+        "title": "Updated Title",
+        "content": "Updated Content"
+    }
+    response = client.put(
+        reverse("update-note", args=[note.id]),
+        update_data,
+        format="json"
+    )
+
+    # Ensure successful update and note's title/content changed
+    assert response.status_code == 200
+    note.refresh_from_db()
+    assert note.title == "Updated Title"
+    assert note.content == "Updated Content"
+    assert note.is_public is True # Ensure note remains public
+
+@pytest.mark.django_db
 def test_usr_14(client, registered_admin):
     """
     Tests if admin can login properly.
