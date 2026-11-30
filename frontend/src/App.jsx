@@ -1,4 +1,5 @@
 import {BrowserRouter, Routes, Route, Navigate} from "react-router-dom"
+import LandingPage from "./pages/LandingPage"
 import Login from "./pages/Login"
 import Register from "./pages/Register"
 import Home from "./pages/Home"
@@ -23,7 +24,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<ProtectedPage><Home /></ProtectedPage>} />
+        <Route path="/" element={<LandingPage/>} />
+        <Route path="/home" element={<ProtectedPage><Home /></ProtectedPage>} />
         <Route path="/admin" element={<ProtectedPage><AdminPage /></ProtectedPage>} />
         <Route path="/forum" element={<Forum />} />
         <Route path="/forum/class/:classId" element={<ForumClass />} />

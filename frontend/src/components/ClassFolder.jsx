@@ -8,7 +8,7 @@ function ClassFolder({ classFolder, children }) {
   return (
     <div className="class-container">
       <p className="class-name">{classFolder.name}</p>
-      <button type="button" onClick={() => setOpen(!open)}>
+      <button className="create-button" type="button" onClick={() => setOpen(!open)}>
         {open ? "▼": "▶"}
       </button>
       {

@@ -8,7 +8,7 @@ function ModuleFolder({ module, children }) {
   return (
     <div className="module-container">
       <p className="module-name">{module.name}</p>
-      <button type="button" onClick={() => setOpen(!open)}>
+      <button className="create-button" type="button" onClick={() => setOpen(!open)}>
         {open ? "▼": "▶"}
       </button>
       {

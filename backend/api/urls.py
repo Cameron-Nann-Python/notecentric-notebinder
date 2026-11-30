@@ -24,4 +24,5 @@ urlpatterns = [
     path("admin/users/<int:user_id>/modules/", views.AdminModuleList.as_view()),
     path("admin/users/<int:user_id>/notes/", views.AdminNoteList.as_view()),
     path("admin/notes/delete/<int:pk>/", views.AdminNoteDelete.as_view()),
+    path("admin/users/delete/<int:pk>/", views.AdminUserDelete.as_view(),name="admin-user-delete")
 ]

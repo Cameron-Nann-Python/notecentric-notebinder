@@ -73,3 +73,17 @@
         padding: 15px;
     }
 }
+
+.delete-user-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 25px;
+}
+
+.delete-user-button:hover {
+    background-color: #b02a37;
+}
