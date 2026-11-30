@@ -90,6 +90,38 @@ function AdminPage() {
             alert("Unable to delete note.");
         }
     };
+    
+// Delete a selected user
+const deleteUser = async (id) => {
+    if (!window.confirm(
+        "Are you sure you want to delete this user? All of their classes, modules, and notes will also be deleted."
+    )) {
+        return;
+    }
+
+    try {
+        await api.delete(`/api/admin/users/delete/${id}/`);
+
+        // Remove the user from the sidebar
+        setUsers(prevUsers =>
+            prevUsers.filter(user => user.id !== id)
+        );
+
+        // Clear the selected user's information if necessary
+        if (selectedUser?.id === id) {
+            setSelectedUser(null);
+            setClasses([]);
+            setModules([]);
+            setNotes([]);
+        }
+
+        alert("User deleted!");
+
+    } catch (err) {
+        console.log(err);
+        alert("Unable to delete user.");
+    }
+};
 
     return (
         <div>
@@ -165,6 +197,9 @@ function AdminPage() {
                                     </ClassFolder>
                                 ))
                             )}
+                            <button className="delete-user-button" onClick={() => deleteUser(selectedUser.id)}>
+                                Delete User
+                            </button>
                         </>
                     ) : (
                         <h2>Select a user to view their notes</h2>

@@ -163,3 +163,15 @@ class AdminNoteDelete(generics.DestroyAPIView):
     queryset = Note.objects.all()
     serializer_class = NoteSerializer
     permission_classes = [IsAdminUser]
+
+# Admin: Delete any user
+class AdminUserDelete(generics.DestroyAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [IsAdminUser]
+
+    def get_queryset(self):
+        # Prevent deleting yourself or another superuser
+        return User.objects.filter(
+            is_superuser=False
+        ).exclude(id=self.request.user.id)
