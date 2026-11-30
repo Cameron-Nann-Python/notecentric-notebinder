@@ -72,9 +72,11 @@ import "../styles/Note.css";
           <p className="note-content">{note.content}</p>
           <p className="note-date">Created on: {formattedDate}</p>
 
+          {onShare && (
           <button className="share-button" onClick={() => onShare(note.id)}>
             {note.is_public ? "Unshare" : "Share"}
           </button>
+          )}
 
           {onUpdate && (
             <button type="button" className="edit-button" onClick={startEditing}>
@@ -82,6 +84,7 @@ import "../styles/Note.css";
             </button>
           )}
 
+          {onDelete && (
           <button
             type="button"
             className="delete-button"
@@ -89,6 +92,7 @@ import "../styles/Note.css";
           >
             Delete
           </button>
+          )}
         </div>
       )}
     </div>
