@@ -90,9 +90,9 @@ function AdminPage() {
             alert("Unable to delete note.");
         }
     };
-    
-// Delete a selected user
-const deleteUser = async (id) => {
+
+    // Delete a selected user
+    const deleteUser = async (id) => {
     if (!window.confirm(
         "Are you sure you want to delete this user? All of their classes, modules, and notes will also be deleted."
     )) {
@@ -100,7 +100,8 @@ const deleteUser = async (id) => {
     }
 
     try {
-        await api.delete(`/api/admin/users/delete/${id}/`);
+        const userId = Number(id);
+        await api.delete(`/api/admin/users/delete/${userId}/`);
 
         // Remove the user from the sidebar
         setUsers(prevUsers =>
