@@ -22,12 +22,12 @@ function Form({route, method}) {
                 localStorage.setItem(ACCESS_TOKEN, response.data.access);
                 localStorage.setItem(REFRESH_TOKEN, response.data.refresh);
                 if (response.data.is_superuser === true) {
-                    /* If login successsful for admin, naviget to admin home */
+                    /* If login successsful for admin, navigate to admin home */
                     navigate("/admin")
                 }
                 else {
                     /* If login is successful for user, navigate to user home */
-                    navigate("/")
+                    navigate("/home")
                 }
             }
             else {
