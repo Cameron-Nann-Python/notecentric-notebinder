@@ -96,7 +96,7 @@ function ForumModule() {
         <h1>NoteBinder</h1>
         <div className="header-actions">
           <span className="page-title">Notes</span>
-          <button type="button" className="home-button" onClick={() => navigate("/")}>
+          <button type="button" className="home-button" onClick={() => navigate("/home")}>
               Home
           </button>
           <button type="button" className="forum-button" onClick={() => navigate(`/forum/class/${classId}`)}>

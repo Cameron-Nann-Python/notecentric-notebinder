@@ -155,7 +155,7 @@ function Home() {
   };
 
   return (
-    <div>
+    <div className="home-container">
       <header className="banner" >
         <h1>NoteBinder</h1>
         <div className="header-actions">
@@ -169,14 +169,14 @@ function Home() {
         </div>
       </header>
 
-      <div>
+      <div className="home-content">
         <h2>Classes</h2>
-        <button type="button" onClick={() => setShowClassForm(true)}>
+        <button className="create-button" type="button" onClick={() => setShowClassForm(true)}>
           + Create a Class
         </button>
         {
           showClassForm && (
-            <form onSubmit={createClass}>
+            <form className="form-card" onSubmit={createClass}>
               <label htmlFor="className">Class name:</label>
               <br />
               <input
@@ -201,7 +201,7 @@ function Home() {
                 key={classFolder.id}
               >
               <div>
-                <button type="button" onClick={() => {setSelectedClass(classFolder); setShowModuleForm(true);}}>
+                <button className="create-button" type="button" onClick={() => {setSelectedClass(classFolder); setShowModuleForm(true);}}>
                   + Create a Module
                 </button>
               </div>
@@ -234,7 +234,7 @@ function Home() {
                       key={module.id}
                     >
                     <div>
-                      <button type="button" onClick={() => {setSelectedModule(module); setShowNoteForm(true);}}>
+                      <button className="create-button" type="button" onClick={() => {setSelectedModule(module); setShowNoteForm(true);}}>
                         + Create a Note
                       </button>
                     </div>
@@ -270,19 +270,21 @@ function Home() {
                         </form>
                       )
                     }
-                    {
-                      notes
-                        .filter(note => note.module === module.id)
-                        .map(note => (
-                          <Note
-                            key={note.id}
-                            note={note}
-                            onDelete={deleteNote}
-                            onShare={shareNote}
-                            onUpdate={updateNote}
-                          />
-                        ))
-                    }
+                    <div className="note-display">
+                      {
+                        notes
+                          .filter(note => note.module === module.id)
+                          .map(note => (
+                            <Note
+                              key={note.id}
+                              note={note}
+                              onDelete={deleteNote}
+                              onShare={shareNote}
+                              onUpdate={updateNote}
+                            />
+                          ))
+                      }
+                    </div>
                     </ModuleFolder>
                   ))
               }

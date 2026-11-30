@@ -2,6 +2,38 @@ div {
   font-family: Arial, sans-serif;
 }
 
+.class-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.module-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.create-button {
+  background: lightblue;
+  color: black;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+.create-button:hover {
+  background: rgb(149, 186, 198);
+}
+
+.note-display {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 5px;
+}
+
 .notes-section {
   margin-bottom: 2rem;
 }
