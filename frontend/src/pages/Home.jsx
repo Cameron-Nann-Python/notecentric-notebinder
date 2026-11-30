@@ -154,6 +154,22 @@ function Home() {
       });
   };
 
+  const deleteAccount = async () => {
+    if (!window.confirm("Delete your account and its data? This cannot be undone.")) {
+      return;
+    }
+
+    try {
+      await api.delete("/api/account/");
+      localStorage.clear()
+      navigate("/login", { replace: true });
+    } catch (error) {
+      alert(error.response?.data?.detail ||
+      "Could not delete your account. Please try again.");
+    }
+  }
+
+
   return (
     <div>
       <header className="banner" >
@@ -289,6 +305,11 @@ function Home() {
               </ClassFolder>
           ))
         }
+      </div>
+
+      <div>
+        <h2>Settings</h2>
+        <button onClick={deleteAccount}>Delete Account</button>
       </div>
     </div>
   )

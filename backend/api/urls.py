@@ -10,6 +10,9 @@ urlpatterns = [
     path("modules/", views.ModuleListCreate.as_view(), name="module-list"),
     path("notes/update/<int:pk>/", views.NoteUpdate.as_view(), name="update-note"),
 
+    # Account
+    path("account/", views.DeleteOwnAccount.as_view(), name="delete-own-account"),
+
     # Public Forum
     path("public/classes/", views.PublicClassList.as_view(), name="public-classes"),
     path("public/classes/<int:class_id>/modules/", views.PublicModuleList.as_view(), name="public-modules"),
